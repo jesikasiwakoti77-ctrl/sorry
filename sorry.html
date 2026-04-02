@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I am so sorry, Sis</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&family=Lora:ital,wght@1,400;1,500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fdf2f2;
+            font-family: 'Quicksand', sans-serif;
+            color: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: white;
+            max-width: 550px;
+            width: 90%;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 5px solid #d81b60;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .guilt-text {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+            text-align: left;
+            margin-bottom: 30px;
+            border-left: 3px solid #fce4ec;
+            padding-left: 20px;
+        }
+
+        .highlight {
+            color: #d81b60;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 35px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.4s;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        #yesBtn {
+            background: #d81b60;
+            color: white;
+            font-size: 1.1rem;
+            width: 200px;
+        }
+
+        #yesBtn:hover {
+            background: #ad1457;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        #noBtn {
+            background: transparent;
+            color: #999;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        #success {
+            display: none;
+            margin-top: 20px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            color: #d81b60;
+            font-weight: 600;
+            border: 1px solid #eee;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .sad-emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="sad-emoji">😔</span>
+        <h1>For My Sister...</h1>
+        
+        <div class="guilt-text">
+            <p>I’ve been sitting here replaying <span class="highlight">12:00 AM</span> over and over in my head, and I hate myself for it. That was the one moment that was supposed to be yours a fresh start, a celebration of you and I’m the person who dimmed that light.</p>
+            
+            <p>I was so focused on trying to make everything "special" that I let my temper get in the way. It hurts me deeply to know that instead of your first birthday wish being full of joy, I made it about my anger. </p>
+            
+            <p>You deserve a sister who lifts you up, especially on your birthday. I failed you in that moment, and the <span class="highlight">guilt is eating me alive</span>. I’m so incredibly sorry for ruining your midnight wish.</p>
+
+            <p>I know I haven’t been a good sister, and I couldn’t fulfill the responsibilities of being a good big sister. I’m really sorry for that. I know this might not be something easy to forgive, but if you can, please forgive me.
+
+We still have time to celebrate your day. Please, if you forgive me, let’s celebrate your day together. I already feel bad, and if you don’t celebrate, I will feel even worse.
+</p>
+        
+        </div>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="accept()">I Forgive You</button>
+            <button id="noBtn" onmouseover="moveButton()">I'm still mad</button>
+        </div>
+
+        <div id="success">
+            Thank you for being more gracious than I deserve. ❤️ I promise to spend the rest of your year making up for that one bad hour. I love you, bunu. ✨🎂
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            // Making it move within a smaller range so it's not too annoying, 
+            // just a playful reminder of the "guilt"
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function accept() {
+            document.getElementById('success').style.display = 'block';
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('yesBtn').style.display = 'none';
+            document.querySelector('.sad-emoji').innerText = '💖';
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            for(let i=0; i<50; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerText = ['🌸', '✨', '🤍', '🍰'][Math.floor(Math.random() * 4)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-20px';
+                confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                confetti.style.zIndex = '1000';
+                confetti.style.transition = 'transform 5s linear, top 5s linear';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.style.top = '100vh';
+                    confetti.style.transform = `rotate(${Math.random() * 720}deg)`;
+                }, 10);
+
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
